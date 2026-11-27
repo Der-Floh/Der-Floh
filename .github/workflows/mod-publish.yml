@@ -1,0 +1,91 @@
+name: Mod Publish
+
+on:
+  workflow_call:
+    inputs:
+      build-command:
+        description: Command that builds the mods, checks them and zips them into package-dir
+        required: true
+        type: string
+      package-dir:
+        description: Directory the build command writes the zips to. Every zip in it and its subdirectories goes to the release
+        required: false
+        default: out
+        type: string
+
+jobs:
+  pack:
+    name: Pack
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    outputs:
+      release-files: ${{ steps.zips.outputs.files }}
+
+    steps:
+      - name: Resolve version
+        uses: Der-Floh/Der-Floh/.github/actions/resolve-version@v1
+        with:
+          tag: ${{ github.event.release.tag_name }}
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build
+        shell: bash
+        run: ${{ inputs.build-command }}
+
+      - name: Check zips
+        id: zips
+        shell: bash
+        env:
+          PACKAGE_DIR: ${{ inputs.package-dir }}
+        run: |
+          mapfile -t zips < <(find "$PACKAGE_DIR" -type f -name '*.zip' | sort)
+          if [ "${#zips[@]}" -eq 0 ]; then
+            echo "::error::The build left no zip in $PACKAGE_DIR."
+            exit 1
+          fi
+          duplicates="$(printf '%s\n' "${zips[@]##*/}" | sort | uniq -d)"
+          if [ -n "$duplicates" ]; then
+            echo "::error::Release assets have no folders, so these zips would replace each other: $duplicates"
+            exit 1
+          fi
+          {
+            echo 'files<<EOF'
+            printf '%s\n' "${zips[@]}"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload mods
+        uses: actions/upload-artifact@v7
+        with:
+          name: mods
+          # A wildcard makes package-dir the artifact's root, so zips in its subdirectories keep their paths when downloaded.
+          path: ${{ inputs.package-dir }}/**/*.zip
+          if-no-files-found: error
+          retention-days: 3
+
+  release:
+    name: Upload to release
+    needs: pack
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Download mods
+        uses: actions/download-artifact@v8
+        with:
+          name: mods
+          path: ${{ inputs.package-dir }}
+
+      - name: Upload to release
+        uses: Der-Floh/Der-Floh/.github/actions/github-release-upload@v1
+        with:
+          files: ${{ needs.pack.outputs.release-files }}

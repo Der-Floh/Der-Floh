@@ -1,0 +1,55 @@
+name: Mod CI
+
+on:
+  workflow_call:
+    inputs:
+      build-command:
+        description: Command that builds the mods, checks them and zips them into package-dir
+        required: true
+        type: string
+      package-dir:
+        description: Directory the build command writes the zips to. Every zip in it and its subdirectories is kept
+        required: false
+        default: out
+        type: string
+      extra-files:
+        description: Further files the build writes that are kept with the zips, such as generated store descriptions, as paths or glob patterns, one per line
+        required: false
+        default: ''
+        type: string
+      allow-empty:
+        description: Whether a build without zips passes, as in a repository that has no mods yet
+        required: false
+        default: false
+        type: boolean
+      retention-days:
+        description: How long to keep the zips
+        required: false
+        default: 14
+        type: number
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build
+        shell: bash
+        run: ${{ inputs.build-command }}
+
+      - name: Archive mods
+        uses: actions/upload-artifact@v7
+        with:
+          name: mods
+          path: |
+            ${{ inputs.package-dir }}/**/*.zip
+            ${{ inputs.extra-files }}
+          if-no-files-found: ${{ inputs.allow-empty && 'warn' || 'error' }}
+          retention-days: ${{ inputs.retention-days }}

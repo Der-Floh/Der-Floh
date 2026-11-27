@@ -32,7 +32,7 @@ uses: Der-Floh/Der-Floh/.github/workflows/library-ci.yml@v1
 | `extension-pack` | extension | Builds with npm, lints with Mozilla's add-on linter, zips the extension and archives its sources |
 | `vsix-pack` | vscode-extension | Installs, optionally checks, builds and tests a VS Code extension, packs it with vsce and checks the VSIX's version and contents |
 | `vscode-test` | vscode-extension, `vsix-pack` | Runs a VS Code extension's tests under a virtual display |
-| `github-release-upload` | vscode-extension, nexus | Uploads files to the release that triggered the run and, in a public repository, attests them |
+| `github-release-upload` | vscode-extension, nexus, mod | Uploads files to the release that triggered the run and, in a public repository, attests them |
 | `vs-marketplace-publish` | vscode-extension | Publishes a VSIX to the Visual Studio Marketplace through Microsoft Entra ID |
 | `open-vsx-verify` | vscode-extension | Checks the token, the namespace and the dependencies before anything is released |
 | `open-vsx-publish` | vscode-extension | Publishes a VSIX to Open VSX with a token |
@@ -486,6 +486,74 @@ job_workflow_ref = Der-Floh/Der-Floh/.github/workflows/vscode-extension-publish.
 
 so the Marketplace job can stay in the shared workflow, and the credential even requires it to.
 
+## Consuming: mods released on GitHub
+
+Some stores can't be reached from a workflow without a personal login, such as the Steam Workshop, where uploads go through steamcmd and Steam Guard. Then the release only collects the mods' zips, and a script on the author's PC takes them to the store. Here for [brotato-mods](https://github.com/Der-Floh/brotato-mods), which builds the mods of each author into a folder of its own in `out`.
+
+`.github/workflows/ci.yml`:
+
+```yaml
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: Der-Floh/Der-Floh/.github/workflows/mod-ci.yml@v1
+    with:
+      build-command: pwsh -NoProfile -File .vscode/build/build.ps1 -AllowEmpty && pwsh -NoProfile -File .vscode/build/validate.ps1
+      extra-files: out/workshop/*.txt
+      allow-empty: true
+```
+
+`.github/workflows/publish.yml`:
+
+```yaml
+name: Publish Release
+
+on:
+  release:
+    types: [published]
+
+concurrency:
+  group: mod-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  publish:
+    uses: Der-Floh/Der-Floh/.github/workflows/mod-publish.yml@v1
+    with:
+      build-command: pwsh -NoProfile -File .vscode/build/build.ps1 && pwsh -NoProfile -File .vscode/build/validate.ps1
+```
+
+`build-command` runs in bash on `ubuntu-latest`, which has PowerShell 7, and must build, check and zip the mods into `package-dir` (by default `out`). `mod-ci.yml` keeps every zip in it and its subdirectories as the `mods` artifact for `retention-days` (default 14), together with `extra-files`, here the generated Workshop descriptions. It fails when the build leaves no zip, unless `allow-empty` is set for a repository that has no mods yet.
+
+`mod-publish.yml` builds the release's tag, which must be a version such as `v1.2.3`, while each mod carries its own version in its zip's name, `<mod>-<version>.zip`. Every zip in `package-dir` and its subdirectories goes to the release, prereleases included, and is attested. Release assets have no folders, so the run fails before releasing anything when two zips share a name, or when the build leaves none. As for apps, the permissions block belongs to the calling repository.
+
+The upload to the store stays on the author's PC, where the login is saved. So that only a zip this workflow built gets there, the script verifies the downloaded release asset first. The attestation is signed by this repository's workflow, so it names this repository as the signer; without `--signer-repo` the check fails:
+
+```bash
+gh attestation verify <mod>-<version>.zip --repo <owner>/<repository> --signer-repo Der-Floh/Der-Floh
+```
+
+brotato-mods' [`publish-workshop.ps1`](https://github.com/Der-Floh/brotato-mods/blob/main/.github/publish-workshop.ps1) does this for the release the author picks, then uploads every mod of it whose version the Workshop doesn't have yet.
+
 ## Consuming: a mod on Nexus Mods
 
 `.github/workflows/publish.yml`, here for a Vortex extension:
@@ -689,7 +757,7 @@ git push origin vX.Y.Z && git push -f origin v1
 Two things to remember when cutting a new major:
 
 - `winget-update` references `setup-wingetcreate`, `velopack-pack` references `setup-vpk`, and `vsix-pack` references `vscode-test`, by an **absolute** path pinned to `@v1`. A relative `./` path would resolve against the *calling* repository, which does not contain these actions. Bump those refs with the tag.
-- `library-ci.yml`, `app-ci.yml`, `app-publish.yml`, `app-publish-winget.yml`, `extension-ci.yml`, `extension-publish.yml`, `vscode-extension-ci.yml`, `vscode-extension-publish.yml`, `nexus-publish.yml`, `tool-ci.yml`, `tool-publish.yml` and `dependabot-automerge.yml` reference the actions the same way, for the same reason, and `app-publish.yml` calls `app-publish-winget.yml` by its `@v1` path.
+- `library-ci.yml`, `app-ci.yml`, `app-publish.yml`, `app-publish-winget.yml`, `extension-ci.yml`, `extension-publish.yml`, `vscode-extension-ci.yml`, `vscode-extension-publish.yml`, `nexus-publish.yml`, `mod-publish.yml`, `tool-ci.yml`, `tool-publish.yml` and `dependabot-automerge.yml` reference the actions the same way, for the same reason, and `app-publish.yml` calls `app-publish-winget.yml` by its `@v1` path.
 
 The vsce and ovsx versions are pinned as input defaults, which Dependabot does not see, so bump them by hand and keep the two vsce pins equal:
 
