@@ -21,14 +21,14 @@
 <p align="center">
   <a href="https://github.com/Der-Floh/Cursor-Installer-Creator">
     <img
-      src="https://socialify.git.ci/Der-Floh/Cursor-Installer-Creator/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FCursor-Installer-Creator%2Frefs%2Fheads%2Fmain%2FCursor_Installer_Creator%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/Cursor-Installer-Creator/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FCursor-Installer-Creator%2Frefs%2Fheads%2Fmain%2FCursor_Installer_Creator%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="Cursor Installer Creator"
     />
   </a>
   <a href="https://github.com/Der-Floh/Cubiomes-Viewer">
     <img
-      src="https://socialify.git.ci/Der-Floh/Cubiomes-Viewer/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FCubiomes-Viewer%2Frefs%2Fheads%2Fmain%2FCubiomes_Viewer%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/Cubiomes-Viewer/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FCubiomes-Viewer%2Frefs%2Fheads%2Fmain%2FCubiomes_Viewer%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="Cubiomes Viewer"
     />
@@ -40,14 +40,14 @@
 <p align="center">
   <a href="https://github.com/Der-Floh/SkylanderTools">
     <img
-      src="https://socialify.git.ci/Der-Floh/SkylanderTools/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FSkylanderTools%2Frefs%2Fheads%2Fmain%2FSkylanderTools.Common%2FSkylanderTools.Common.Avalonia.Assets%2FArtwork%2FApps%2Ffigure-file-small.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/SkylanderTools/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FSkylanderTools%2Frefs%2Fheads%2Fmain%2FSkylanderTools.Common%2FSkylanderTools.Common.Avalonia.Assets%2FArtwork%2FApps%2Ffigure-file-small.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="SkylanderTools"
     />
   </a>
   <a href="https://github.com/Der-Floh/VectorToCursor">
     <img
-      src="https://socialify.git.ci/Der-Floh/VectorToCursor/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FVectorToCursor%2Frefs%2Fheads%2Fmain%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/VectorToCursor/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FVectorToCursor%2Frefs%2Fheads%2Fmain%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="VectorToCursor"
     />
@@ -59,14 +59,14 @@
 <p align="center">
   <a href="https://github.com/Der-Floh/Everything-Monitor">
     <img
-      src="https://socialify.git.ci/Der-Floh/Everything-Monitor/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FEverything-Monitor%2Frefs%2Fheads%2Fmain%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/Everything-Monitor/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FEverything-Monitor%2Frefs%2Fheads%2Fmain%2FAssets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="Everything Monitor"
     />
   </a>
   <a href="https://github.com/Der-Floh/oxipng-GUI">
     <img
-      src="https://socialify.git.ci/Der-Floh/oxipng-GUI/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2Foxipng-GUI%2Frefs%2Fheads%2Fmain%2Foxipng_GUI%2FResources%2Foxipng_GUI.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/oxipng-GUI/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2Foxipng-GUI%2Frefs%2Fheads%2Fmain%2Foxipng_GUI%2FResources%2Foxipng_GUI.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="oxipng GUI"
     />
@@ -78,14 +78,14 @@
 <p align="center">
   <a href="https://github.com/Der-Floh/Video-To-Ascii">
     <img
-      src="https://socialify.git.ci/Der-Floh/Video-To-Ascii/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FVideo-To-Ascii%2Frefs%2Fheads%2Fmain%2FVideoToAscii%2FResources%2Ficon-x256.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/Video-To-Ascii/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FVideo-To-Ascii%2Frefs%2Fheads%2Fmain%2FVideoToAscii%2FResources%2Ficon-x256.png&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="Video To Ascii"
     />
   </a>
   <a href="https://github.com/Der-Floh/LittleAlchemy-OnlineCoop">
     <img
-      src="https://socialify.git.ci/Der-Floh/LittleAlchemy-OnlineCoop/image?description=1&font=Inter&forks=1&issues=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FLittleAlchemy-OnlineCoop%2Frefs%2Fheads%2Fmain%2Fassets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
+      src="https://socialify.git.ci/Der-Floh/LittleAlchemy-OnlineCoop/image?description=1&font=Inter&forks=1&issues=1&language=1&logo=https%3A%2F%2Fraw.githubusercontent.com%2FDer-Floh%2FLittleAlchemy-OnlineCoop%2Frefs%2Fheads%2Fmain%2Fassets%2Ficon.svg&name=1&owner=1&pattern=Transparent&pulls=1&stargazers=1&theme=Auto"
       width="49%"
       alt="LittleAlchemy OnlineCoop"
     />
