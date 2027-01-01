@@ -49,7 +49,8 @@ runs:
         if ($uninstall.ExitCode -ne 0) { throw "Uninstall failed with exit code $($uninstall.ExitCode)." }
 
         $deadline = (Get-Date).AddMinutes(1)
-        while ((Test-Path -LiteralPath $uninstallKey) -or (Test-Path -LiteralPath $installDir)) {
+        # Velopack leaves deleting its running Update.exe to a command that only tries once, which fails while a virus scanner has the file open.
+        while ((Test-Path -LiteralPath $uninstallKey) -or (Get-ChildItem -LiteralPath $installDir -Force -ErrorAction SilentlyContinue | Where-Object Name -ne 'Update.exe')) {
             if ((Get-Date) -gt $deadline) { throw "$env:PACKAGE_NAME is still installed a minute after uninstalling." }
             Start-Sleep -Seconds 1
         }
